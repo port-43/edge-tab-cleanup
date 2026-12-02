@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Cleanup",
+  "version": "1.0.0",
+  "description": "Close inactive, ungrouped tabs with local recovery and domain exclusions.",
+  "permissions": [
+    "alarms",
+    "storage",
+    "tabs"
+  ],
+  "incognito": "not_allowed",
+  "background": {
+    "service_worker": "background.mjs",
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "Tab Cleanup settings and archive"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none';"
+  }
+}
